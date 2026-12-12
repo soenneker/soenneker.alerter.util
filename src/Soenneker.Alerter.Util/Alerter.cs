@@ -33,7 +33,8 @@ public sealed class Alerter : IAlerter
     public async ValueTask Send(string subject, string message, LogLevel level = LogLevel.Error, string channel = "Errors", bool includeEmail = false,
         CancellationToken cancellationToken = default)
     {
-        _logger.Log(level, "{Level} alert: {Message}", level, message);
+        if (_logger.IsEnabled(level))
+            _logger.Log(level, "{Level} alert: {Message}", level, message);
 
         await _msTeamsUtil.SendMessage(subject, channel, message, cancellationToken: cancellationToken).NoSync();
 
