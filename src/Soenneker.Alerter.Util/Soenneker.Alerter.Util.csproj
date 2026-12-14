@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Email.Support" Version="11.0.493" />
-        <PackageReference Include="Soenneker.MsTeams.Util" Version="11.0.1471" />
+        <PackageReference Include="Soenneker.MsTeams.Util" Version="11.0.1472" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
